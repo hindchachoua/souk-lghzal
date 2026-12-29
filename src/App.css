@@ -1,38 +1,407 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background: #fffdf9;
+  color: #35271f;
+  font:
+    16px/1.5 "Segoe UI",
+    sans-serif;
+  --clay: #a54125;
+  --border: #e8dfd6;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button,
+select,
+.fields input,
+textarea {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  border-color: var(--clay);
+}
+a:hover,
+.textLink,
+.brand svg,
+.current,
+article b,
+.heart[aria-pressed="true"],
+em {
+  color: var(--clay);
+}
+.wrap {
+  width: min(90%, 1240px);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+nav,
+.links,
+.brand,
+.search,
+.row,
+.filters,
+.action,
+.buttons,
+.line a {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 18px;
+}
+nav {
+  min-height: 82px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.brand {
+  gap: 9px;
+  font: bold 27px Georgia;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.links {
+  margin: 0 auto;
+  gap: 32px;
+}
+.current {
+  position: relative;
+}
+.current:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -9px;
+  height: 2px;
+  background: currentColor;
+}
+.search {
+  background: #f8f5f0;
+  border-radius: 28px;
+  padding: 10px 16px;
+  gap: 10px;
+  color: #74675e;
+}
+.search input {
+  border: none;
+  background: none;
+  width: clamp(155px, 16vw, 240px);
+  font-size: 14px;
+  outline: none;
+}
+.search:focus-within {
+  outline: 2px solid var(--clay);
+}
+nav svg {
+  display: block;
+}
+.bag {
+  position: relative;
+  margin-right: 6px;
+}
+.bag b {
+  position: absolute;
+  top: -9px;
+  right: -10px;
   color: white;
+  background: var(--clay);
+  border-radius: 50%;
+  width: 18px;
+  text-align: center;
+  font-size: 12px;
+}
+main {
+  padding: 28px 0 70px;
+  min-height: 80vh;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f8e7cf;
+  padding: clamp(32px, 3.7vw, 54px) 5%;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 19%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #f8e7cf, transparent 42%),
+    url("./assets/souk.png") center 7%/100% auto no-repeat;
+}
+.hero strong {
+  color: #893e23;
+  font-size: 12px;
+  letter-spacing: 2.1px;
+}
+.hero h1 {
+  font: normal clamp(38px, 4.45vw, 66px)/1.06 Georgia;
+  letter-spacing: -0.04em;
+  margin: 16px 0 28px;
+}
+.action,
+.filters [aria-pressed="true"] {
+  color: white;
+  background: var(--clay);
+  border-color: transparent;
+}
+.action {
+  width: fit-content;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.action:hover {
+  color: white;
+  background: #85321d;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+h2 {
+  font: normal 36px Georgia;
+  letter-spacing: -1px;
+}
+.heading {
+  margin: 14px 0 20px;
+}
+.hero + .heading {
+  margin-top: 36px;
+}
+.heading h2 {
+  margin: 0;
+}
+.heading select {
+  width: 120px;
+  border-radius: 24px;
+}
+.filters {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.filters button {
+  padding: 8px 20px;
+  border-radius: 28px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 22px;
+}
+article,
+.photo {
+  position: relative;
+}
+.photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f7e5d3;
+}
+.photo div {
+  position: absolute;
+  width: 405.83%;
+  aspect-ratio: 1;
+  background: url("./assets/souk.png") top left/100%;
+}
+article small {
+  display: block;
+  margin-top: 14px;
+  color: #79695c;
+}
+h3 {
+  font-size: 19px;
+}
+article h3 {
+  margin: 4px 0;
+  font-weight: 600;
+}
+.heart {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 9px;
+}
+article .heart {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: none;
+}
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  max-width: 950px;
+  margin: 3% auto;
+}
+.panel {
+  max-width: 820px;
+  margin: 2% auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 3%;
+}
+.panel h2 {
+  margin: 16px 0;
+}
+.line {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.line .photo {
+  width: 74px;
+  flex-shrink: 0;
+}
+.buttons {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fields {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+.fields label > * {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: #74675e;
+  font-size: 14px;
+}
+.wrap .auth-container {
+  min-height: auto;
+  border-radius: 20px;
+}
+@media (max-width: 960px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+  .links {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .hero:before {
+    inset: 0 0 0 5%;
+    background-image: linear-gradient(90deg, #f8e7cf 10%, #f8e7cfe6 39%, transparent 64%), url("./assets/souk.png");
+    background-size: 100%, cover;
+    background-position: right top;
+  }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: 92%;
+  }
+  nav {
+    gap: 15px;
+  }
+  .search {
+    order: 5;
+    width: 100%;
+  }
+  .search input {
+    flex: 1;
+  }
+  .hero {
+    padding: 24px 6% 48%;
+  }
+  .hero h1 {
+    font-size: clamp(27px, 8vw, 42px);
+    margin: 8px 0 16px;
+  }
+  .hero:before {
+    inset: auto 0 0;
+    height: 52%;
+    background:
+      linear-gradient(#f8e7cf, transparent 24%),
+      url("./assets/souk.png") right top/ max(100%, 114vw) auto no-repeat;
+  }
+  .hero strong {
+    font-size: 10px;
+  }
+  main {
+    padding-top: 16px;
+  }
+  .action {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+  .heading h2,
+  h2 {
+    font-size: 26px;
+  }
+  .heading select {
+    width: 98px;
+    padding: 8px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+  article .heart {
+    right: 6px;
+    top: 6px;
+    padding: 6px;
+  }
+  article h3 {
+    font-size: 16px;
+  }
+  .detail {
+    display: block;
+  }
+  .detail .photo {
+    margin-bottom: 20px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .wrap .auth-container {
+    padding: 0;
+  }
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
