@@ -40,11 +40,11 @@ pipeline {
             }
         }
 
-        stage('Unit Tests') {
-            steps {
-                bat 'npm.cmd test -- --watchAll=false --runInBand --coverage'
-            }
+    stage('Unit Tests') {
+        steps {
+            bat 'npm.cmd test -- --watchAll=false --runInBand --testMatch="**/src/**/*.{spec,test}.{js,jsx,ts,tsx}" --coverage'
         }
+    }
 
         stage('SonarQube Analysis') {
             steps {
