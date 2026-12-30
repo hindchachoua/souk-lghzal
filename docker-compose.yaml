@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: souk-lghzal-frontend:latest
+    container_name: souk-lghzal-frontend
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
