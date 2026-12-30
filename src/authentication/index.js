@@ -10,10 +10,14 @@ const Authentication = ({ onSuccess }) => {
 
   const isRTL = i18n.language === "ar";
 
-  const toggleLanguage = () => {
+const toggleLanguage = async () => {
+  try {
     const newLang = i18n.language === "fr" ? "ar" : "fr";
-    i18n.changeLanguage(newLang);
-  };
+    await i18n.changeLanguage(newLang);
+  } catch (error) {
+    console.error("Erreur de changement de langue", error);
+  }
+};
 
   return (
     <div className="auth-container" dir={isRTL ? "rtl" : "ltr"}>
